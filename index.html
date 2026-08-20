@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор несложных финансовых вычислений</title>
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Подключаем скрипты раздельно -->
+    <script src="js/main.js" defer></script>
+    <script src="js/calc-deposit.js" defer></script>
+    <script src="js/calc-save.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Синяя шапка -->
+    <header class="hero">
+        <div class="v-space S"></div>
+        <div class="wrapper">
+            <h1 class="hero-title">
+                Интерактивный калькулятор<br>
+                <span class="dimmed">не</span>сложных финансовых вычислений
+            </h1>
+
+            <p class="hero-desc">
+                Для людей, которые хотят
+                <span class="hero-pill" data-target="calc-save">накопить с зарплаты,</span>
+                <span class="hero-pill active" data-target="calc-deposit">положить на вклад,</span>
+                <span class="hero-pill" data-target="calc-credit">взять кредит</span> или
+                <span class="hero-pill" data-target="calc-ipoteka">рассчитать ипотеку,</span>
+                <br>но не могут быстренько прикинуть что к чему
+            </p>
+
+            <p class="hero-desc">Изучайте разные сценарии и примеряйте их на себя</p>
+        </div>
+        <div class="v-space S"></div>
+    </header>
+
+    <!-- ================================ -->
+    <!-- =========  КОНТЕНТ ========== -->
+    <!-- ===================== -->
+
+    <main class="main-content wrapper">
+
+        <!-- 1. Секция Накоплений -->
+        <section id="calc-save" class="rubric-section">
+            <div class="main-tabs">
+                <div class="main-tab active" data-tab="scenario-save-regular">Откладывать</div>
+                <div class="main-tab" data-tab="scenario-save-goal">Копить конкретно</div>
+            </div>
+
+            <div class="v-space S"></div>
+
+            <div class="calc-text">
+                <!-- Текст для сценария "Откладывать" -->
+                <div id="scenario-save-regular" class="calc-scenario active">
+                    <p>
+                        Допустим, я зарабатываю&nbsp;&nbsp;<span class="variable-wrapper" data-param="saveIncome"
+                            data-min="0"><span class="edit-target">170 000</span><span
+                                class="suffix">&nbsp;₽</span></span>&nbsp;&nbsp;в месяц.
+                    </p>
+                    <p>
+                        Из них трачу: <span class="variable-wrapper" data-param="saveRent" data-min="0"><span
+                                class="edit-target">50 565</span><span class="suffix">&nbsp;₽</span></span> на квартиру,
+                        <span class="variable-wrapper" data-param="saveFood" data-min="0"><span class="edit-target">36
+                                111</span><span class="suffix">&nbsp;₽</span></span> на еду,
+                        <br>
+                        <span class="variable-wrapper" data-param="saveTransport" data-min="0"><span
+                                class="edit-target">14 444</span><span class="suffix">&nbsp;₽</span></span> на транспорт
+                        и <span class="variable-wrapper" data-param="saveEntertainment" data-min="0"><span
+                                class="edit-target">29 000</span><span class="suffix">&nbsp;₽</span></span> на отдых и
+                        развлечения.
+                    </p>
+                    <p>
+                        А ещё <span class="variable-wrapper" data-param="saveSpontaneous" data-min="0"><span
+                                class="edit-target">20 000</span><span class="suffix">&nbsp;₽</span></span> я трачу на
+                        спонтанные покупки
+                        <br>или на то, чего тут нет.
+                    </p>
+
+                    <hr class="divider">
+                    <div class="v-space S"></div>
+
+                    <div id="save-regular-success">
+                        <p class="result-block">
+                            Выходит <span class="result-value" id="save-regular-month">20 000 ₽</span> могу откладывать.
+                            А это уже <span class="result-value" id="save-regular-year">240 000 ₽</span> в год!
+                        </p>
+                    </div>
+                    <div id="save-regular-error" style="display: none;">
+                        <p style="color: rgba(var(--text-secondary), 1); margin: 0;">Расходов больше чем доходов. Так
+                            ничего не накопишь :(</p>
+                    </div>
+                </div>
+
+                <!-- Текст для сценария "Копить конкретно" -->
+                <div id="scenario-save-goal" class="calc-scenario" style="display: none;">
+                    <p>
+                        Я хочу купить <span class="variable-wrapper" data-param="goalName" data-type="string"><span
+                                class="edit-target">крутую фигню</span></span> за <span class="variable-wrapper"
+                            data-param="goalPrice" data-min="1"><span class="edit-target">250 000</span><span
+                                class="suffix">&nbsp;₽</span></span> через <span class="variable-wrapper"
+                            data-param="goalTerm" data-min="1"><span class="edit-target">7</span></span> <span
+                            id="goal-term-text">месяцев</span>.
+                    </p>
+                    <p>
+                        У меня уже есть <span class="variable-wrapper" data-param="goalCurrent" data-min="0"><span
+                                class="edit-target">32 000</span><span class="suffix">&nbsp;₽</span></span>
+                    </p>
+                    <p>
+                        Зарабатываю я <span class="variable-wrapper" data-param="goalIncome" data-min="0"><span
+                                class="edit-target">150 000</span><span class="suffix">&nbsp;₽</span></span> в
+                        месяц.<br>
+                        Из них <span class="variable-wrapper" data-param="goalMandatory" data-min="0"><span
+                                class="edit-target">90 000</span><span class="suffix">&nbsp;₽</span></span> я трачу
+                        обязательно и <span class="variable-wrapper" data-param="goalBuffer" data-min="0"><span
+                                class="edit-target">25 000</span><span class="suffix">&nbsp;₽</span></span> откладываю
+                        на всякий случай.
+                    </p>
+
+                    <hr class="divider">
+                    <div class="v-space S"></div>
+
+                    <!-- Успех: накопим вовремя -->
+                    <div id="save-goal-success-normal">
+                        <p class="result-block">
+                            Выходит, на <span class="result-value" id="goal-name-normal">крутую фигню</span> я могу
+                            откладывать <span class="result-value" id="goal-monthly-normal">50 000 ₽</span> каждый
+                            месяц,<br>
+                            значит мне понадобится <span class="result-value" id="goal-months-normal">3 месяца</span>.
+                        </p>
+                    </div>
+
+                    <!-- Успех, но дольше нужного срока -->
+                    <div id="save-goal-success-slow" style="display: none;">
+                        <p class="result-block">
+                            Выходит, на <span class="result-value" id="goal-name-slow">крутую фигню</span> я могу
+                            откладывать только <span class="result-value" id="goal-monthly-slow">35 000 ₽</span> каждый
+                            месяц,<br>
+                            значит за этот срок не успеть. Придётся копить <span class="result-value"
+                                id="goal-months-slow">71 месяц</span>.
+                        </p>
+                    </div>
+
+                    <!-- Уже хватает -->
+                    <div id="save-goal-already-reached" style="display: none;">
+                        <p class="result-block">Денег уже хватает, вы молодец :)</p>
+                    </div>
+
+                    <!-- Денег нет -->
+                    <div id="save-goal-error" style="display: none;">
+                        <p style="color: rgba(var(--text-secondary), 1); margin: 0;">Свободных денег не остаётся, на
+                            цель откладывать не получится :(</p>
+                    </div>
+                </div> <!-- Закрывающий тег scenario-save-goal -->
+            </div>
+            </div>
+        </section>
+
+        <!-- 2. Секция Вкладов (Активная) -->
+        <section id="calc-deposit" class="rubric-section active">
+            <div class="v-space S"></div>
+            <div class="calc-text">
+                <div id="scenario-deposit" class="calc-scenario active">
+                    <p>
+                        Хочу положить&nbsp;&nbsp;<span class="variable-wrapper" data-param="amount"
+                            data-min="1000"><span class="edit-target">1 000 000</span><span
+                                class="suffix">&nbsp;₽</span></span>&nbsp;&nbsp;на&nbsp;&nbsp;<span
+                            class="variable-wrapper" data-param="term" data-min="1"><span
+                                class="edit-target">1</span></span>&nbsp;&nbsp;<span class="toggle-group"
+                            data-param="termType">
+                            <span class="toggle active" data-value="год">год</span>
+                            <span class="toggle inactive" data-value="месяц">месяц</span>
+                        </span>
+                    </p>
+                    <p>
+                        Ставка&nbsp;&nbsp;<span class="variable-wrapper" data-param="rate" data-min="0.1"><span
+                                class="edit-target">16</span><span class="suffix">%</span></span>&nbsp;&nbsp;будет
+                        действовать
+                        <span class="toggle-group" data-param="isComplexRate">
+                            <span class="toggle active" data-value="false">весь срок</span>
+                            <span class="toggle inactive" data-value="true">
+                                первые&nbsp;&nbsp;<span class="variable-wrapper" data-param="welcomePeriod"
+                                    data-min="1"><span class="edit-target"
+                                        id="welcome-val">2</span></span>&nbsp;&nbsp;<span
+                                    id="welcome-suffix">месяца</span>, затем&nbsp;&nbsp;<span class="variable-wrapper"
+                                    data-param="baseRate" data-min="0.1"><span class="edit-target">12</span><span
+                                        class="suffix">%</span></span>
+                            </span>
+                        </span>,
+                        <br>
+                        а ещё я буду добавлять по&nbsp;&nbsp;<span class="variable-wrapper" data-param="addition"
+                            data-min="0"><span class="edit-target">30 000</span><span
+                                class="suffix">&nbsp;₽</span></span>&nbsp;&nbsp;каждый месяц.
+                    </p>
+                    <p>
+                        Если проценты
+                        <span class="toggle-group" data-param="isCapitalization">
+                            <span class="toggle active" data-value="true">оставлять на вкладе</span>
+                            <span class="toggle inactive" data-value="false">получать на карту</span>
+                        </span>,
+                        <br>
+                        а начисляться они будут каждый
+                        <span class="toggle-group" data-param="freqDay">
+                            <span class="toggle active" data-value="false">месяц</span>
+                            <span class="toggle inactive" data-value="true">день</span>
+                        </span>
+                    </p>
+                </div>
+
+                <hr class="divider">
+                <div class="v-space S"></div>
+
+                <!-- Сценарий 1: Сумма меньше налогооблагаемой базы -->
+                <div id="deposit-result-tax-free">
+                    <p class="result-block">
+                        То заработаю <span class="result-value" id="result-yield-free">0 ₽</span>, эта сумма не
+                        облагается налогом в 2026 году
+                    </p>
+                </div>
+
+                <!-- Сценарий 2: Сумма выше (нужно платить налог) -->
+                <div id="deposit-result-taxable" style="display: none;">
+                    <p class="result-block">
+                        То заработаю <span style="color: rgba(var(--text-main), 1); font-weight: 400;"
+                            id="result-yield-gross">0 ₽</span>,
+                        <br>
+                        но из них заберут <span style="color: rgba(var(--text-main), 1); font-weight: 400;"
+                            id="result-tax">0 ₽</span> налогов и останется <span class="result-value"
+                            id="result-yield-net">0 ₽</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Секция Кредитов -->
+        <section id="calc-credit" class="rubric-section">
+            <div class="v-space S"></div>
+            <div class="calc-text">
+                <p style="color: rgba(var(--text-secondary), 1);">
+                    Мы ещё подбираем точные формулировки, чтобы сделать эту часть полезной, пока она не работает :(
+                </p>
+            </div>
+        </section>
+
+        <!-- 4. Секция Ипотеки -->
+        <section id="calc-ipoteka" class="rubric-section">
+            <div class="v-space S"></div>
+            <div class="calc-text">
+                <p style="color: rgba(var(--text-secondary), 1);">
+                    Мы ещё подбираем точные формулировки, чтобы сделать эту часть полезной, пока она не работает :(
+                </p>
+            </div>
+        </section>
+
+        <!-- Ссылка на автора (без v-space перед ней) -->
+        <div class="author-link">
+            Сделал <a href="https://alantsahilov.ru" target="_blank">Алан Цахилов</a>
+        </div>
+
+    </main>
+</body>
+
+</html>

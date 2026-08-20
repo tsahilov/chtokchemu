@@ -1,0 +1,368 @@
+.v-space.S {
+    height: 1rem;
+
+    @media (max-width: 768px) {
+        height: 1rem;
+    }
+}
+
+.v-space.M {
+    height: 2rem;
+
+    @media (max-width: 768px) {
+        height: 1rem;
+    }
+}
+
+.v-space.L {
+    height: 4rem;
+
+    @media (max-width: 768px) {
+        height: 2rem;
+    }
+}
+
+.v-space.XL {
+    height: 8rem;
+
+    @media (max-width: 768px) {
+        height: 4rem;
+    }
+}
+
+/* ================================ */
+
+html {
+    line-height: 1.25;
+
+    --mobile-viewport-min: 320;
+    --mobile-desktop-breakpoint: 768;
+    --desktop-viewport-max: 1500;
+
+    --mobile-font-size-min: 14;
+    --mobile-font-size-max: 32;
+
+    --desktop-font-size-min: 12.5;
+    --desktop-font-size-max: 24;
+
+    font-size: calc(var(--mobile-font-size-min) * 1px);
+
+    @media screen and (min-width: 320px) {
+        font-size: calc(var(--mobile-font-size-min) * 1px + (var(--mobile-font-size-max) - var(--mobile-font-size-min)) * ((100vw - var(--mobile-viewport-min) * 1px) / (var(--mobile-desktop-breakpoint) - var(--mobile-viewport-min))));
+    }
+
+    @media screen and (min-width: 768px) {
+        font-size: calc(var(--desktop-font-size-min) * 1px + (var(--desktop-font-size-max) - var(--desktop-font-size-min)) * ((100vw - var(--mobile-desktop-breakpoint) * 1px) / (var(--desktop-viewport-max) - var(--mobile-desktop-breakpoint))));
+    }
+
+    @media screen and (min-width: 1500px) {
+        font-size: calc(var(--desktop-font-size-max) * 1px);
+    }
+}
+
+/* ========================================= */
+
+:root {
+    --blue-main: 0, 93, 255;
+    --blue-secondary: 153, 190, 255;
+    --text-main: 17, 16, 16;
+    --text-white: 255, 255, 255;
+    --text-secondary: 161, 161, 161;
+    --accent: 255, 43, 121;
+    --number-hover: 255, 255, 255;
+    --bg-blue: 0, 93, 255;
+    --bg-light: 241, 241, 241;
+
+    --font-family: "pt-root-ui", sans-serif;
+}
+
+/* ============================================= */
+
+body {
+    margin: 0;
+    background-color: var(--bg-light);
+    font-family: var(--font-family);
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+    font-weight: 400;
+
+    /* Делаем body флекс-контейнером высотой минимум в 1 экран */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.wrapper {
+    width: 94%;
+    margin: 0 auto;
+}
+
+/* Шапка (Hero)                                  */
+/* ============================================= */
+
+.hero {
+    background-color: rgba(var(--bg-blue), 1);
+    color: rgba(var(--text-white), 1);
+    padding: 0;
+    font-weight: 500;
+}
+
+.hero-title {
+    font-size: 2.7em;
+    font-weight: 500;
+    margin: 0;
+    line-height: 1.1;
+    margin-bottom: .5em;
+}
+
+.hero-title .dimmed {
+    color: rgba(var(--blue-secondary), 1)
+}
+
+.hero-desc {
+    font-size: 1.05em;
+    font-weight: 500;
+    margin-top: .5em;
+    margin-bottom: 0;
+    line-height: 1.25;
+}
+
+/* Пиллы в шапке */
+.hero-pill {
+    display: inline-block;
+    padding: 0 0.35em 0.13em;
+    border: 1px solid rgba(var(--blue-secondary), .3);
+    ;
+    color: rgba(var(--blue-secondary), 1);
+    ;
+    border-radius: 0.25em;
+    margin: 0 0.001em;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    line-height: 1;
+    font-weight: 400;
+}
+
+.hero-pill:hover:not(.active) {
+    color: rgba(var(--text-white), 1);
+    border-color: rgba(var(--blue-secondary), 1);
+    transition: none;
+}
+
+.hero-pill.active {
+    background-color: white;
+    color: rgba(var(--blue-main), 1);
+    border-color: white;
+    font-weight: 500;
+}
+
+/* ========================= */
+
+
+/* Скрываем все калькуляторы */
+.rubric-section {
+    display: none;
+}
+
+/* Показываем только активный */
+.rubric-section.active {
+    display: block;
+    /* или display: grid, если у тебя сетка */
+    animation: fadeIn 0.3s ease;
+    /* Плавное появление контента */
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========= */
+
+/* ============================================= */
+/* Внутренности калькуляторов                    */
+/* ============================================= */
+.main-content {
+    padding-top: 1em;
+    padding-bottom: 1em;
+
+    /* Заставляем main занимать всё оставшееся пространство под шапкой */
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Главные табы (Вклад / Счёт) */
+.main-tabs {
+    display: inline-flex;
+}
+
+.main-tab {
+    font-size: 1.6em;
+    padding: 0.05em 0.4em;
+    border: 1px solid rgba(var(--blue-secondary), .5);
+    color: rgba(var(--blue-main), 1);
+    cursor: pointer;
+    margin-left: -1px;
+    font-weight: 300;
+}
+
+.main-tab:first-child {
+    border-radius: 0.15em 0 0 0.15em;
+    margin-left: 0;
+}
+
+.main-tab:last-child {
+    border-radius: 0 0.15em 0.15em 0;
+}
+
+.main-tab.active {
+    background-color: rgba(var(--blue-main), 1);
+    color: white;
+    border-color: rgba(var(--blue-main), 1);
+    position: relative;
+    z-index: 1;
+}
+
+/* Текст калькулятора */
+.calc-text {
+    font-weight: 400;
+    font-size: 1.05em;
+}
+
+.calc-text p {
+    margin: 0 0 .9em 0;
+    line-height: 1.25;
+}
+
+/* Интерактивные переменные */
+.variable-wrapper {
+    color: rgba(var(--blue-main), 1);
+    cursor: pointer;
+    border: solid transparent;
+    border-width: 0.4em 0.5em;
+    margin: -0.4em -0.5em;
+    background-clip: padding-box;
+    transition: color 0.3s ease;
+}
+
+.variable-wrapper:hover {
+    color: rgba(var(--accent), 1);
+}
+
+/* Добавляем .suffix в правила с подчеркиванием */
+.variable-wrapper .edit-target,
+.variable-wrapper .suffix {
+    text-decoration: underline;
+    text-decoration-color: rgba(0, 93, 255, 0.4);
+    text-underline-offset: 0.12em;
+    text-decoration-thickness: 1px;
+    transition: text-decoration-color 0.3s ease;
+}
+
+.variable-wrapper:hover .edit-target,
+.variable-wrapper:hover .suffix {
+    text-decoration-color: rgba(var(--accent), 1);
+}
+
+.variable-wrapper.editing .edit-target {
+    text-decoration: none;
+    background-color: rgba(var(--blue-main), 0.1);
+    outline: none;
+    padding: 0 0.2em;
+    border-radius: 4px;
+}
+
+/* Снимаем подчеркивание с суффикса во время редактирования */
+.variable-wrapper.editing .suffix {
+    text-decoration: none;
+}
+
+/* Внутренние тогглы в тексте */
+.toggle-group {
+    display: inline-flex;
+    vertical-align: middle;
+    border-radius: 0.25em;
+}
+
+.toggle {
+    padding: 0 0.35em 0.13em;
+    line-height: 1;
+    font-weight: 400;
+
+    border: 1px solid rgba(var(--blue-secondary), .3);
+    color: rgba(var(--blue-secondary), 1);
+    cursor: pointer;
+    margin-left: -1px;
+    transition: color 0.2s, background-color 0.2s;
+
+    /* Запрещаем перенос текста на новую строку внутри тоггла */
+    white-space: nowrap;
+}
+
+.toggle:first-child {
+    border-radius: 0.25em 0 0 0.25em;
+    margin-left: 0;
+}
+
+.toggle:last-child {
+    border-radius: 0 0.25em 0.25em 0;
+}
+
+.toggle.active {
+    background-color: rgba(var(--blue-main), 1);
+    border-color: rgba(var(--blue-main), 1);
+    color: white;
+    position: relative;
+    z-index: 1;
+
+    /* Делаем активный тоггл жирнее, как в шапке */
+    font-weight: 500;
+}
+
+.divider {
+    border: none;
+    border-top: 1px solid rgba(var(--blue-main), 0.3);
+    margin: 0;
+}
+
+.result-value {
+    color: rgba(var(--accent), 1);
+    font-weight: 500;
+}
+
+/* ============================================= */
+/* Подвал / Ссылка на автора                     */
+/* ============================================= */
+
+.author-link {
+    font-size: 0.85em;
+    color: rgba(var(--blue-secondary), 1);
+    font-weight: 400;
+
+    /* Магия: margin-top: auto в флекс-контейнере отталкивает блок в самый низ */
+    margin-top: auto;
+    padding-bottom: .1em;
+    /* Небольшой отступ от нижнего края экрана */
+}
+
+.author-link a {
+    color: rgba(var(--blue-secondary), 1);
+    text-decoration: underline;
+    text-decoration-color: rgba(var(--blue-secondary), 0.4);
+    text-underline-offset: 0.15em;
+    text-decoration-thickness: 1px;
+    transition: color 0.3s ease, text-decoration-color 0.3s ease;
+}
+
+.author-link a:hover {
+    color: rgba(var(--blue-main), 1);
+    text-decoration-color: rgba(var(--blue-main), 0.4);
+}
